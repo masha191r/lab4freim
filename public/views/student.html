@@ -1,0 +1,43 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3>Студенти</h3>
+    <p>{{message}}</p>
+
+    <form name="studentForm" ng-submit="save(studentForm)" novalidate class="row g-3">
+
+      <div class="col-md-3"><input type="text" class="form-control" name="name" ng-model="form.name" placeholder="Ім’я" required /></div>
+
+      <div class="col-md-3"><input type="text" class="form-control" name="surname" ng-model="form.surname" placeholder="Прізвище" required /></div>
+
+      <div class="col-md-3"><input type="date" class="form-control" name="birthDate" ng-model="form.birthDate" required /></div>
+
+      <div class="col-md-3"><input type="text" class="form-control" name="groupNumber" ng-model="form.groupNumber" placeholder="Група" required /></div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">{{editId ? 'Зберегти' : 'Додати'}}</button>
+        <button class="btn btn-secondary" type="button" ng-click="cancel(studentForm)" ng-show="editId">Скасувати</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Ім’я</th><th>Прізвище</th><th>Дата народження</th><th>Група</th><th>Дії</th></tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="s in students">
+          <td>{{s.name}}</td>
+          <td>{{s.surname}}</td>
+          <td>{{s.birthDate | date:'yyyy-MM-dd'}}</td>
+          <td>{{s.groupNumber}}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" ng-click="edit(s)">Редагувати</button>
+            <button class="btn btn-sm btn-outline-danger" ng-click="remove(s._id)">Видалити</button>
+          </td>
+        </tr>
+        <tr ng-if="!students.length"><td colspan="5" class="text-center">Немає студентів</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

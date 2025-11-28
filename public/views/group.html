@@ -1,0 +1,32 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3>Групи</h3>
+    <p>{{message}}</p>
+
+    <form name="groupForm" ng-submit="save(groupForm)" novalidate class="row g-3">
+      <div class="col-md-6">
+        <input type="text" class="form-control" name="name" ng-model="form.name" placeholder="Назва групи" required />
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">{{editId ? 'Зберегти' : 'Додати'}}</button>
+        <button class="btn btn-secondary" type="button" ng-click="cancel(groupForm)" ng-show="editId">Скасувати</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <table class="table table-striped">
+      <thead><tr><th>Назва</th><th>Дії</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="g in groups">
+          <td>{{g.name}}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" ng-click="edit(g)">Редагувати</button>
+            <button class="btn btn-sm btn-outline-danger" ng-click="remove(g._id)">Видалити</button>
+          </td>
+        </tr>
+        <tr ng-if="!groups.length"><td colspan="2" class="text-center">Немає груп</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

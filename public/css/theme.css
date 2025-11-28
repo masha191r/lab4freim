@@ -1,0 +1,77 @@
+/* ===== Лілово-блакитна тема ===== */
+
+/* Перефарбовуємо Bootstrap через CSS-змінні */
+:root{
+  --bs-primary: #6366f1;            /* індиго */
+  --bs-primary-rgb: 99,102,241;
+  --bs-secondary: #a78bfa;          /* світло-ліловий */
+  --bs-secondary-rgb: 167,139,250;
+  --bs-info: #60a5fa;               /* блакитний */
+  --bs-link-color: #6366f1;
+  --bs-link-hover-color: #4f46e5;
+  --radius-xl: 1.25rem;
+  --shadow-soft: 0 10px 30px rgba(99,102,241,.15);
+}
+
+/* Градієнтна навігація */
+.navbar.gradient-nav{
+  background: linear-gradient(90deg,#4f46e5, #8b5cf6, #60a5fa);
+}
+
+/* Карточки м'які та повітряні */
+.card{
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Кнопки */
+.btn-primary{
+  background: linear-gradient(90deg,#6366f1,#8b5cf6);
+  border: none;
+}
+.btn-primary:hover{
+  filter: brightness(.95);
+}
+.btn-outline-primary{
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+.btn-outline-primary:hover{
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+/* Поля форми */
+.form-control, .form-select{
+  border-radius: .8rem;
+  border-color: #e5e7eb;
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(var(--bs-primary-rgb), .6);
+  box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .15);
+}
+
+/* Таблиця */
+.table thead th{
+  border-bottom-width: 2px;
+}
+.table-striped>tbody>tr:nth-of-type(odd)>*{
+  background-color: rgba(99,102,241,.03);
+}
+
+/* Значок порожніх станів */
+.empty{
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Заголовки секцій */
+.section-title{
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* Дрібні відступи/округлення */
+.rounded-xl{ border-radius: var(--radius-xl)!important; }
+.shadow-soft{ box-shadow: var(--shadow-soft)!important; }
